@@ -1,0 +1,17 @@
+# Gradle and build output
+.gradle/
+build/
+/dist/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+out/
+bin/
+
+.DS_Store
+.env
+
+# Written by CI for the scan of known faults
+*gradle.lockfile
