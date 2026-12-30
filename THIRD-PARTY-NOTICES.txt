@@ -1,0 +1,51 @@
+Third-party software in PDF Accessibility Preflight
+===================================================
+
+The build compares this list with the libraries it uses (./gradlew checkLicences). The licence texts are in the folder
+"licences", and the Apache License 2.0 is in the file LICENSE.
+
+
+In the command line and in the desktop application
+--------------------------------------------------
+
+org.apache.pdfbox:pdfbox:3.0.8
+org.apache.pdfbox:pdfbox-io:3.0.8
+org.apache.pdfbox:fontbox:3.0.8
+  Apache License 2.0. Copyright 2002-2026 The Apache Software Foundation.
+  Based on source code contributed to the original PDFBox project. Copyright (c) 2002-2007, www.pdfbox.org.
+  Includes the Adobe Glyph List, the Zapf Dingbats Glyph List, Adobe CMaps and font metrics (Adobe Systems Incorporated),
+  the Bidi Mirroring Glyph Property (Unicode, Inc.), parts of TwelveMonkeys ImageIO (Harald Kuhr), a CMYK profile by
+  Clinton Ingram (CC0), and the font Liberation Sans (Google Corporation and Red Hat, Inc., SIL Open Font License 1.1).
+  Their terms are in licences/pdfbox-LICENSE.txt and licences/fontbox-LICENSE.txt.
+
+commons-logging:commons-logging:1.4.0
+  Apache License 2.0. Copyright The Apache Software Foundation.
+
+com.google.code.gson:gson:2.15.0
+  Apache License 2.0. Copyright Google Inc.
+
+com.google.errorprone:error_prone_annotations:2.50.0
+  Apache License 2.0. Copyright The Error Prone Authors.
+
+
+Only in the desktop packages
+----------------------------
+
+org.openjfx:javafx-base:25.0.5
+org.openjfx:javafx-graphics:25.0.5
+org.openjfx:javafx-controls:25.0.5
+  GNU General Public License 2 with the Classpath Exception (licences/GPL-2.0-with-classpath-exception.txt). The exception
+  allows an application under another licence to use the library. Copyright Oracle and/or its affiliates.
+  The unchanged library is from Maven Central. Source code: https://github.com/openjdk/jfx25u
+  This software is based in part on the work of the Independent JPEG Group. The terms of this and other included parts
+  are in licences/javafx-graphics-third-party.md.
+
+Java runtime (Eclipse Temurin 25)
+  GNU General Public License 2 with the Classpath Exception. The terms of all its parts are in the folder "legal" of the
+  runtime in the package. Source code: https://github.com/adoptium/temurin-build and https://github.com/openjdk/jdk25u
+
+
+Not in the packages
+-------------------
+
+JUnit (Eclipse Public License 2.0) and Gradle (Apache License 2.0) are used only for building and testing.
