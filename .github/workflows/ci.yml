@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Verification only. This workflow never publishes anything; the packages are kept as workflow artifacts for 14 days.
+jobs:
+  check:
+    name: Versions, licences and known faults
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - name: Version, changelog and release notes agree
+        run: |
+          version=$(sed -nE 's/^ *version = "(.*)"/\1/p' build.gradle.kts)
+          test -n "$version" || { echo "::error::version not found"; exit 1; }
+          test -f ".github/release-notes-v$version.md" || { echo "::error::.github/release-notes-v$version.md is missing"; exit 1; }
+          grep -q "## \[$version\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no entry for $version"; exit 1; }
+      - name: The licences of the libraries are told
+        run: ./gradlew checkLicences --console=plain
+      - name: Write the libraries of the packages to desktop/gradle.lockfile
+        run: ./gradlew --init-script .github/osv-lockfile.init.gradle :desktop:writeShippedLibraries --write-locks --no-configuration-cache --console=plain
+      - name: Known vulnerabilities in the libraries
+        uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+        with:
+          scan-args: |-
+            --lockfile=desktop/gradle.lockfile
+
+  test:
+    name: Test and package (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux, os: ubuntu-latest }
+          - { name: Windows, os: windows-latest }
+          - { name: macOS, os: macos-latest }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - name: Install a screen for the tests of the window
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgtk-3-0t64 > /dev/null
+      - name: Test
+        run: |
+          run=""
+          if [ "$RUNNER_OS" = Linux ]; then run="xvfb-run -a"; fi
+          $run ./gradlew test --console=plain
+      - name: Make the package
+        run: ./gradlew packageApp --console=plain
+      - name: Try the command line of the package
+        run: .github/smoke-test.sh
+      - name: Start the window of the package
+        if: runner.os == 'Linux'
+        run: |
+          mkdir "$RUNNER_TEMP/window" && tar -xzf dist/*.tar.gz -C "$RUNNER_TEMP/window"
+          code=0
+          timeout 15 xvfb-run -a "$RUNNER_TEMP/window/pdf-accessibility-preflight/bin/pdf-accessibility-preflight" || code=$?
+          # 124: the window was still open when the time was over.
+          test "$code" = 124 || { echo "::error::The window closed with $code"; exit 1; }
+      - name: Make the command line as one file
+        if: runner.os == 'Linux'
+        run: ./gradlew :cli:cliJar --console=plain
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: runner.os == 'Linux'
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Try the one file with Java 21
+        if: runner.os == 'Linux'
+        run: |
+          java -version
+          java -jar cli/build/libs/pdf-preflight-*.jar --fail-on warning examples/accessible-structure.pdf
+      - name: Upload reports on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports-${{ matrix.name }}
+          path: "*/build/reports"
+          retention-days: 7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-${{ matrix.name }}
+          path: |
+            dist/*
+            cli/build/libs/pdf-preflight-*.jar
+          retention-days: 14
+          if-no-files-found: error

@@ -1,0 +1,12 @@
+// Used by CI only (see .github/workflows/ci.yml). Run with --write-locks, the task writeShippedLibraries writes
+// desktop/gradle.lockfile with the libraries that are in the packages, so that OSV-Scanner can check them for known
+// vulnerabilities. The build itself does not use dependency locking and the lock file is not committed.
+allprojects { project ->
+    if (project.path == ':desktop') {
+        project.dependencyLocking { lockAllConfigurations() }
+        project.tasks.register('writeShippedLibraries') {
+            notCompatibleWithConfigurationCache('Resolves a configuration to write its lock state')
+            doLast { project.configurations.getByName('shipped').incoming.resolutionResult.allComponents }
+        }
+    }
+}
