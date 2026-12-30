@@ -31,9 +31,9 @@ com.google.errorprone:error_prone_annotations:2.50.0
 Only in the desktop packages
 ----------------------------
 
-org.openjfx:javafx-base:25.0.5
-org.openjfx:javafx-graphics:25.0.5
-org.openjfx:javafx-controls:25.0.5
+org.openjfx:javafx-base:25.0.5.1
+org.openjfx:javafx-graphics:25.0.5.1
+org.openjfx:javafx-controls:25.0.5.1
   GNU General Public License 2 with the Classpath Exception (licences/GPL-2.0-with-classpath-exception.txt). The exception
   allows an application under another licence to use the library. Copyright Oracle and/or its affiliates.
   The unchanged library is from Maven Central. Source code: https://github.com/openjdk/jfx25u
