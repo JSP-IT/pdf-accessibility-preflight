@@ -8,7 +8,8 @@ trap 'rm -rf "$folder"' EXIT
 package=$(ls dist/pdf-accessibility-preflight-*)
 echo "Package: $package"
 case "$package" in
-  *.zip) unzip -q "$package" -d "$folder" ;;
+  # Git Bash has no unzip, but the tar of Windows opens zip files too.
+  *.zip) "$SYSTEMROOT/System32/tar.exe" -xf "$package" -C "$(cygpath -w "$folder")" ;;
   *) tar -xzf "$package" -C "$folder" ;;
 esac
 tool=$(find "$folder" -type f \( -name pdf-preflight -o -name pdf-preflight.exe \) | head -n 1)

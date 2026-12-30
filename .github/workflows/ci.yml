@@ -81,10 +81,11 @@ jobs:
         run: .github/smoke-test.sh
       - name: Start the window of the package
         if: runner.os == 'Linux'
+        timeout-minutes: 3
         run: |
           mkdir "$RUNNER_TEMP/window" && tar -xzf dist/*.tar.gz -C "$RUNNER_TEMP/window"
           code=0
-          timeout 15 xvfb-run -a "$RUNNER_TEMP/window/pdf-accessibility-preflight/bin/pdf-accessibility-preflight" || code=$?
+          xvfb-run -a timeout -k 5 15 "$RUNNER_TEMP/window/pdf-accessibility-preflight/bin/pdf-accessibility-preflight" || code=$?
           # 124: the window was still open when the time was over.
           test "$code" = 124 || { echo "::error::The window closed with $code"; exit 1; }
       - name: Make the command line as one file
