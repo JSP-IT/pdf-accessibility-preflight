@@ -1,0 +1,88 @@
+name: Release
+
+# Runs only when a maintainer pushes a version tag (vX.Y.Z). It makes a draft; a maintainer looks at it and publishes it.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package (${{ matrix.name }})
+    strategy:
+      matrix:
+        include:
+          - { name: Linux, os: ubuntu-latest }
+          - { name: Windows, os: windows-latest }
+          - { name: macOS, os: macos-latest }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: The tag is on main and matches the version
+        run: |
+          version=$(sed -nE 's/^ *version = "(.*)"/\1/p' build.gradle.kts)
+          test "$GITHUB_REF_NAME" = "v$version" || { echo "::error::Tag $GITHUB_REF_NAME does not match version $version"; exit 1; }
+          test -f ".github/release-notes-v$version.md"
+          git merge-base --is-ancestor HEAD origin/main || { echo "::error::The tag is not on main"; exit 1; }
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-disabled: true
+      - name: Install a screen for the tests of the window
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgtk-3-0t64 > /dev/null
+      - name: Test
+        run: |
+          run=""
+          if [ "$RUNNER_OS" = Linux ]; then run="xvfb-run -a"; fi
+          $run ./gradlew test checkLicences --console=plain
+      - name: Make the package and try it
+        run: |
+          ./gradlew packageApp --console=plain
+          .github/smoke-test.sh
+      - name: Make the command line as one file
+        if: runner.os == 'Linux'
+        run: |
+          ./gradlew :cli:cliJar --console=plain
+          cp cli/build/libs/pdf-preflight-[0-9]*.jar dist/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+
+  draft:
+    name: Draft release
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          (cd dist && sha256sum -- * > ../SHA256SUMS && cat ../SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" dist/* SHA256SUMS --draft --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file ".github/release-notes-$GITHUB_REF_NAME.md"

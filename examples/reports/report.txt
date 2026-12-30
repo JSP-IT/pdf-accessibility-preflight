@@ -1,0 +1,61 @@
+examples/accessible-structure.pdf (2 pages, PDF 1.7, says that it follows PDF/UA-1 (not verified))
+  Found          Document title: “Visitors of the example library”
+  Found          XMP metadata: The document has XMP metadata.
+  Found          Title shown in the window: Viewers are asked to show the title.
+  Found          Document language: The language is en-GB.
+  Found          Access for assistive technology: The document is not encrypted.
+  Found          Marked as tagged: The file says that it is tagged.
+  Found          Tag tree: The tag tree has 18 elements.
+  Found          Structure of the tag tree: Every tag has a type and one parent.
+  Found          Known tag types: All tag types are standard or lead to a standard type.
+  Found          Headings: 4 headings, and no level is skipped.
+  Found          Alternate text of figures: 1 figure has an alternate text.
+  Found          Header cells of tables: 1 table has header cells.
+  Found          Text and not only pictures: No page has only pictures. The text itself was not read.
+  Not checked    Names of form fields: There are no ordinary form fields.
+  Not checked    Tab order of pages: There are no links, fields or other annotations.
+
+examples/faulty-tags.pdf (3 pages, PDF 1.7)
+  Missing        Title shown in the window: Viewers show the file name in place of the title.
+  Missing        Alternate text of figures: 1 of 3 figures has no alternate text. In 1 more the text looks like a file name or a placeholder.
+                 - Page 2, Document > Figure
+                 - Page 2, Document > Figure[2]: “chart2.png”
+  Missing        Names of form fields: 1 form field has no description.
+                 - Page 3, copies
+  Warning        Document title: The XMP metadata and the old document information have different titles: “Annual report” and “Report 2025”.
+  Warning        Document language: “english” is not a language code, such as fi or en-GB.
+  Warning        Known tag types: 1 tag name without a standard type.
+                 - Page 1, Document > Fancy: “Fancy” does not lead to a standard type
+  Warning        Headings: 1 problem in 2 headings.
+                 - Page 1, Document > H3: H3 comes after H1
+  Warning        Header cells of tables: 1 table without rows or header cells.
+                 - Page 1, Document > Table: No header cells (TH)
+  Warning        Tab order of pages: 1 page with annotations does not follow the order of the tags.
+                 - Page 3
+  Warning        Text and not only pictures: 1 page has pictures but no fonts, so there is probably no text to read. Text recognition may be needed.
+                 - Page 2
+  Found          XMP metadata: The document has XMP metadata.
+  Found          Access for assistive technology: The document is not encrypted.
+  Found          Marked as tagged: The file says that it is tagged.
+  Found          Tag tree: The tag tree has 18 elements.
+  Found          Structure of the tag tree: Every tag has a type and one parent.
+
+examples/untagged.pdf (1 page, PDF 1.7)
+  Missing        XMP metadata: The document has no XMP metadata.
+  Missing        Title shown in the window: Viewers show the file name in place of the title.
+  Missing        Document language: The document does not tell its language.
+  Missing        Marked as tagged: The file does not say that it is tagged.
+  Missing        Tag tree: The document has no tags. A screen reader has to guess the structure and the reading order.
+  Warning        Document title: The title looks like a file name or a default: “Microsoft Word - notice.docx”.
+  Found          Access for assistive technology: The document is not encrypted.
+  Found          Text and not only pictures: No page has only pictures. The text itself was not read.
+  Not checked    Structure of the tag tree: This needs tags, and the document has none that can be read.
+  Not checked    Known tag types: This needs tags, and the document has none that can be read.
+  Not checked    Headings: This needs tags, and the document has none that can be read.
+  Not checked    Alternate text of figures: This needs tags, and the document has none that can be read.
+  Not checked    Header cells of tables: This needs tags, and the document has none that can be read.
+  Not checked    Names of form fields: There are no ordinary form fields.
+  Not checked    Tab order of pages: There are no links, fields or other annotations.
+
+3 documents: 8 missing, 8 warnings, 20 found, 9 not checked.
+This is an automatic look at the structure of the file. It does not show that a document is accessible or that it meets PDF/UA or WCAG. A person must review it.

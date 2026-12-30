@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>PDF accessibility preflight report</title>
+<style>
+:root { color-scheme: light dark; --ink: #1b1f23; --paper: #ffffff; --soft: #f3f5f7; --line: #c9d0d6; --link: #0b57a4; --bad: #a11d16; --warn: #7a4f00; --good: #1b6b3a; --none: #4d565e; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e8eaed; --paper: #14181b; --soft: #20262b; --line: #454d54; --link: #8ec1f5; --bad: #ffb0a8; --warn: #f3c66b; --good: #8fd9a8; --none: #b9c1c8; } }
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+main { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: 1.7rem; line-height: 1.25; }
+h2 { font-size: 1.25rem; margin-top: 2.5rem; overflow-wrap: anywhere; }
+a { color: var(--link); overflow-wrap: anywhere; }
+.notice { background: var(--soft); border-left: 4px solid var(--warn); padding: .75rem 1rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .5rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+thead th { background: var(--soft); }
+tbody th { font-weight: 600; width: 13rem; }
+td:first-child { width: 8rem; }
+td ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.status { font-weight: 700; color: var(--none); white-space: nowrap; }
+.status::before { content: "– "; }
+.missing { color: var(--bad); } .missing::before { content: "✕ "; }
+.warning { color: var(--warn); } .warning::before { content: "! "; }
+.found { color: var(--good); } .found::before { content: "✓ "; }
+@media (max-width: 40rem) { table, tbody, tr, th, td { display: block; width: auto !important; } thead { position: absolute; left: -9999px; } td, tbody th { border: 0; padding: .2rem 0; } tr { border-bottom: 1px solid var(--line); padding: .5rem 0; } }
+@media print { body { font-size: .85rem; } tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>PDF accessibility preflight report</h1>
+<p>PDF Accessibility Preflight 0.1.0, <time>2026-12-30T08:00:00Z</time></p>
+<p class="notice">This is an automatic look at the structure of the file. It does not show that a document is accessible or that it meets PDF/UA or WCAG. A person must review it.</p>
+<p>3 documents: 8 missing, 8 warnings, 20 found, 9 not checked.</p>
+<nav aria-label="Documents"><ol>
+<li><a href="#document-1">examples/accessible-structure.pdf</a>: 0 missing, 0 warnings</li>
+<li><a href="#document-2">examples/faulty-tags.pdf</a>: 3 missing, 7 warnings</li>
+<li><a href="#document-3">examples/untagged.pdf</a>: 5 missing, 1 warning</li>
+</ol></nav>
+<section aria-labelledby="document-1">
+<h2 id="document-1">examples/accessible-structure.pdf</h2>
+<p>2 pages, PDF 1.7, says that it follows PDF/UA-1 (not verified)</p>
+<table>
+<thead><tr><th scope="col">Result</th><th scope="col">Check</th><th scope="col">Details</th></tr></thead>
+<tbody>
+<tr><td><span class="status found">Found</span></td><th scope="row">Document title</th><td>“Visitors of the example library”</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">XMP metadata</th><td>The document has XMP metadata.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Title shown in the window</th><td>Viewers are asked to show the title.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Document language</th><td>The language is en-GB.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Access for assistive technology</th><td>The document is not encrypted.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Marked as tagged</th><td>The file says that it is tagged.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Tag tree</th><td>The tag tree has 18 elements.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Structure of the tag tree</th><td>Every tag has a type and one parent.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Known tag types</th><td>All tag types are standard or lead to a standard type.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Headings</th><td>4 headings, and no level is skipped.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Alternate text of figures</th><td>1 figure has an alternate text.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Header cells of tables</th><td>1 table has header cells.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Text and not only pictures</th><td>No page has only pictures. The text itself was not read.</td></tr>
+<tr><td><span class="status not-checked">Not checked</span></td><th scope="row">Names of form fields</th><td>There are no ordinary form fields.</td></tr>
+<tr><td><span class="status not-checked">Not checked</span></td><th scope="row">Tab order of pages</th><td>There are no links, fields or other annotations.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="document-2">
+<h2 id="document-2">examples/faulty-tags.pdf</h2>
+<p>3 pages, PDF 1.7</p>
+<table>
+<thead><tr><th scope="col">Result</th><th scope="col">Check</th><th scope="col">Details</th></tr></thead>
+<tbody>
+<tr><td><span class="status missing">Missing</span></td><th scope="row">Title shown in the window</th><td>Viewers show the file name in place of the title.</td></tr>
+<tr><td><span class="status missing">Missing</span></td><th scope="row">Alternate text of figures</th><td>1 of 3 figures has no alternate text. In 1 more the text looks like a file name or a placeholder.<ul>
+<li>Page 2, Document &gt; Figure</li>
+<li>Page 2, Document &gt; Figure[2]: “chart2.png”</li>
+</ul></td></tr>
+<tr><td><span class="status missing">Missing</span></td><th scope="row">Names of form fields</th><td>1 form field has no description.<ul>
+<li>Page 3, copies</li>
+</ul></td></tr>
+<tr><td><span class="status warning">Warning</span></td><th scope="row">Document title</th><td>The XMP metadata and the old document information have different titles: “Annual report” and “Report 2025”.</td></tr>
+<tr><td><span class="status warning">Warning</span></td><th scope="row">Document language</th><td>“english” is not a language code, such as fi or en-GB.</td></tr>
+<tr><td><span class="status warning">Warning</span></td><th scope="row">Known tag types</th><td>1 tag name without a standard type.<ul>
+<li>Page 1, Document &gt; Fancy: “Fancy” does not lead to a standard type</li>
+</ul></td></tr>
+<tr><td><span class="status warning">Warning</span></td><th scope="row">Headings</th><td>1 problem in 2 headings.<ul>
+<li>Page 1, Document &gt; H3: H3 comes after H1</li>
+</ul></td></tr>
+<tr><td><span class="status warning">Warning</span></td><th scope="row">Header cells of tables</th><td>1 table without rows or header cells.<ul>
+<li>Page 1, Document &gt; Table: No header cells (TH)</li>
+</ul></td></tr>
+<tr><td><span class="status warning">Warning</span></td><th scope="row">Tab order of pages</th><td>1 page with annotations does not follow the order of the tags.<ul>
+<li>Page 3</li>
+</ul></td></tr>
+<tr><td><span class="status warning">Warning</span></td><th scope="row">Text and not only pictures</th><td>1 page has pictures but no fonts, so there is probably no text to read. Text recognition may be needed.<ul>
+<li>Page 2</li>
+</ul></td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">XMP metadata</th><td>The document has XMP metadata.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Access for assistive technology</th><td>The document is not encrypted.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Marked as tagged</th><td>The file says that it is tagged.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Tag tree</th><td>The tag tree has 18 elements.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Structure of the tag tree</th><td>Every tag has a type and one parent.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="document-3">
+<h2 id="document-3">examples/untagged.pdf</h2>
+<p>1 page, PDF 1.7</p>
+<table>
+<thead><tr><th scope="col">Result</th><th scope="col">Check</th><th scope="col">Details</th></tr></thead>
+<tbody>
+<tr><td><span class="status missing">Missing</span></td><th scope="row">XMP metadata</th><td>The document has no XMP metadata.</td></tr>
+<tr><td><span class="status missing">Missing</span></td><th scope="row">Title shown in the window</th><td>Viewers show the file name in place of the title.</td></tr>
+<tr><td><span class="status missing">Missing</span></td><th scope="row">Document language</th><td>The document does not tell its language.</td></tr>
+<tr><td><span class="status missing">Missing</span></td><th scope="row">Marked as tagged</th><td>The file does not say that it is tagged.</td></tr>
+<tr><td><span class="status missing">Missing</span></td><th scope="row">Tag tree</th><td>The document has no tags. A screen reader has to guess the structure and the reading order.</td></tr>
+<tr><td><span class="status warning">Warning</span></td><th scope="row">Document title</th><td>The title looks like a file name or a default: “Microsoft Word - notice.docx”.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Access for assistive technology</th><td>The document is not encrypted.</td></tr>
+<tr><td><span class="status found">Found</span></td><th scope="row">Text and not only pictures</th><td>No page has only pictures. The text itself was not read.</td></tr>
+<tr><td><span class="status not-checked">Not checked</span></td><th scope="row">Structure of the tag tree</th><td>This needs tags, and the document has none that can be read.</td></tr>
+<tr><td><span class="status not-checked">Not checked</span></td><th scope="row">Known tag types</th><td>This needs tags, and the document has none that can be read.</td></tr>
+<tr><td><span class="status not-checked">Not checked</span></td><th scope="row">Headings</th><td>This needs tags, and the document has none that can be read.</td></tr>
+<tr><td><span class="status not-checked">Not checked</span></td><th scope="row">Alternate text of figures</th><td>This needs tags, and the document has none that can be read.</td></tr>
+<tr><td><span class="status not-checked">Not checked</span></td><th scope="row">Header cells of tables</th><td>This needs tags, and the document has none that can be read.</td></tr>
+<tr><td><span class="status not-checked">Not checked</span></td><th scope="row">Names of form fields</th><td>There are no ordinary form fields.</td></tr>
+<tr><td><span class="status not-checked">Not checked</span></td><th scope="row">Tab order of pages</th><td>There are no links, fields or other annotations.</td></tr>
+</tbody>
+</table>
+</section>
+<section aria-labelledby="review">
+<h2 id="review">What a person must check</h2>
+<p>No program can answer these. They are open for every document above.</p>
+<ul>
+<li>Does the reading order make sense from beginning to end?</li>
+<li>Is everything meaningful tagged, and is decoration marked as an artifact?</li>
+<li>Do the tags match what they look like: headings, lists, tables, quotes?</li>
+<li>Do the alternate texts tell what the figures mean here?</li>
+<li>Do the title and the language match the content, also in passages of another language?</li>
+<li>Is the contrast of texts and graphics high enough, and does nothing depend on colour alone?</li>
+<li>Do links and form fields tell where they lead and what is asked?</li>
+<li>Can the document be read and used with a keyboard and a screen reader?</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,455 @@
+{
+  "format": "pdf-accessibility-preflight/1",
+  "tool": "PDF Accessibility Preflight 0.1.0",
+  "createdAt": "2026-12-30T08:00:00Z",
+  "notice": "This is an automatic look at the structure of the file. It does not show that a document is accessible or that it meets PDF/UA or WCAG. A person must review it.",
+  "summary": {
+    "documents": 3,
+    "notInspected": 0,
+    "found": 20,
+    "missing": 8,
+    "warning": 8,
+    "notChecked": 9
+  },
+  "documents": [
+    {
+      "file": "examples/accessible-structure.pdf",
+      "inspected": true,
+      "bytes": 11987,
+      "pages": 2,
+      "pdfVersion": "1.7",
+      "unverifiedClaim": "PDF/UA-1",
+      "findings": [
+        {
+          "check": "metadata.title",
+          "title": "Document title",
+          "status": "FOUND",
+          "message": "“Visitors of the example library”",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "metadata.xmp",
+          "title": "XMP metadata",
+          "status": "FOUND",
+          "message": "The document has XMP metadata.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "viewer.show-title",
+          "title": "Title shown in the window",
+          "status": "FOUND",
+          "message": "Viewers are asked to show the title.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "document.language",
+          "title": "Document language",
+          "status": "FOUND",
+          "message": "The language is en-GB.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "security.restrictions",
+          "title": "Access for assistive technology",
+          "status": "FOUND",
+          "message": "The document is not encrypted.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tags.marked",
+          "title": "Marked as tagged",
+          "status": "FOUND",
+          "message": "The file says that it is tagged.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tags.tree",
+          "title": "Tag tree",
+          "status": "FOUND",
+          "message": "The tag tree has 18 elements.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tags.well-formed",
+          "title": "Structure of the tag tree",
+          "status": "FOUND",
+          "message": "Every tag has a type and one parent.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tags.roles",
+          "title": "Known tag types",
+          "status": "FOUND",
+          "message": "All tag types are standard or lead to a standard type.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "headings.structure",
+          "title": "Headings",
+          "status": "FOUND",
+          "message": "4 headings, and no level is skipped.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "figures.alternate-text",
+          "title": "Alternate text of figures",
+          "status": "FOUND",
+          "message": "1 figure has an alternate text.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tables.headers",
+          "title": "Header cells of tables",
+          "status": "FOUND",
+          "message": "1 table has header cells.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "pages.text",
+          "title": "Text and not only pictures",
+          "status": "FOUND",
+          "message": "No page has only pictures. The text itself was not read.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "forms.names",
+          "title": "Names of form fields",
+          "status": "NOT_CHECKED",
+          "message": "There are no ordinary form fields.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "pages.tab-order",
+          "title": "Tab order of pages",
+          "status": "NOT_CHECKED",
+          "message": "There are no links, fields or other annotations.",
+          "evidenceTotal": 0,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "file": "examples/faulty-tags.pdf",
+      "inspected": true,
+      "bytes": 12541,
+      "pages": 3,
+      "pdfVersion": "1.7",
+      "findings": [
+        {
+          "check": "viewer.show-title",
+          "title": "Title shown in the window",
+          "status": "MISSING",
+          "message": "Viewers show the file name in place of the title.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "figures.alternate-text",
+          "title": "Alternate text of figures",
+          "status": "MISSING",
+          "message": "1 of 3 figures has no alternate text. In 1 more the text looks like a file name or a placeholder.",
+          "evidenceTotal": 2,
+          "evidence": [
+            {
+              "page": 2,
+              "element": "Document \u003e Figure"
+            },
+            {
+              "page": 2,
+              "element": "Document \u003e Figure[2]",
+              "note": "“chart2.png”"
+            }
+          ]
+        },
+        {
+          "check": "forms.names",
+          "title": "Names of form fields",
+          "status": "MISSING",
+          "message": "1 form field has no description.",
+          "evidenceTotal": 1,
+          "evidence": [
+            {
+              "page": 3,
+              "element": "copies"
+            }
+          ]
+        },
+        {
+          "check": "metadata.title",
+          "title": "Document title",
+          "status": "WARNING",
+          "message": "The XMP metadata and the old document information have different titles: “Annual report” and “Report 2025”.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "document.language",
+          "title": "Document language",
+          "status": "WARNING",
+          "message": "“english” is not a language code, such as fi or en-GB.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tags.roles",
+          "title": "Known tag types",
+          "status": "WARNING",
+          "message": "1 tag name without a standard type.",
+          "evidenceTotal": 1,
+          "evidence": [
+            {
+              "page": 1,
+              "element": "Document \u003e Fancy",
+              "note": "“Fancy” does not lead to a standard type"
+            }
+          ]
+        },
+        {
+          "check": "headings.structure",
+          "title": "Headings",
+          "status": "WARNING",
+          "message": "1 problem in 2 headings.",
+          "evidenceTotal": 1,
+          "evidence": [
+            {
+              "page": 1,
+              "element": "Document \u003e H3",
+              "note": "H3 comes after H1"
+            }
+          ]
+        },
+        {
+          "check": "tables.headers",
+          "title": "Header cells of tables",
+          "status": "WARNING",
+          "message": "1 table without rows or header cells.",
+          "evidenceTotal": 1,
+          "evidence": [
+            {
+              "page": 1,
+              "element": "Document \u003e Table",
+              "note": "No header cells (TH)"
+            }
+          ]
+        },
+        {
+          "check": "pages.tab-order",
+          "title": "Tab order of pages",
+          "status": "WARNING",
+          "message": "1 page with annotations does not follow the order of the tags.",
+          "evidenceTotal": 1,
+          "evidence": [
+            {
+              "page": 3
+            }
+          ]
+        },
+        {
+          "check": "pages.text",
+          "title": "Text and not only pictures",
+          "status": "WARNING",
+          "message": "1 page has pictures but no fonts, so there is probably no text to read. Text recognition may be needed.",
+          "evidenceTotal": 1,
+          "evidence": [
+            {
+              "page": 2
+            }
+          ]
+        },
+        {
+          "check": "metadata.xmp",
+          "title": "XMP metadata",
+          "status": "FOUND",
+          "message": "The document has XMP metadata.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "security.restrictions",
+          "title": "Access for assistive technology",
+          "status": "FOUND",
+          "message": "The document is not encrypted.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tags.marked",
+          "title": "Marked as tagged",
+          "status": "FOUND",
+          "message": "The file says that it is tagged.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tags.tree",
+          "title": "Tag tree",
+          "status": "FOUND",
+          "message": "The tag tree has 18 elements.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tags.well-formed",
+          "title": "Structure of the tag tree",
+          "status": "FOUND",
+          "message": "Every tag has a type and one parent.",
+          "evidenceTotal": 0,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "file": "examples/untagged.pdf",
+      "inspected": true,
+      "bytes": 8623,
+      "pages": 1,
+      "pdfVersion": "1.7",
+      "findings": [
+        {
+          "check": "metadata.xmp",
+          "title": "XMP metadata",
+          "status": "MISSING",
+          "message": "The document has no XMP metadata.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "viewer.show-title",
+          "title": "Title shown in the window",
+          "status": "MISSING",
+          "message": "Viewers show the file name in place of the title.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "document.language",
+          "title": "Document language",
+          "status": "MISSING",
+          "message": "The document does not tell its language.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tags.marked",
+          "title": "Marked as tagged",
+          "status": "MISSING",
+          "message": "The file does not say that it is tagged.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tags.tree",
+          "title": "Tag tree",
+          "status": "MISSING",
+          "message": "The document has no tags. A screen reader has to guess the structure and the reading order.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "metadata.title",
+          "title": "Document title",
+          "status": "WARNING",
+          "message": "The title looks like a file name or a default: “Microsoft Word - notice.docx”.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "security.restrictions",
+          "title": "Access for assistive technology",
+          "status": "FOUND",
+          "message": "The document is not encrypted.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "pages.text",
+          "title": "Text and not only pictures",
+          "status": "FOUND",
+          "message": "No page has only pictures. The text itself was not read.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tags.well-formed",
+          "title": "Structure of the tag tree",
+          "status": "NOT_CHECKED",
+          "message": "This needs tags, and the document has none that can be read.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tags.roles",
+          "title": "Known tag types",
+          "status": "NOT_CHECKED",
+          "message": "This needs tags, and the document has none that can be read.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "headings.structure",
+          "title": "Headings",
+          "status": "NOT_CHECKED",
+          "message": "This needs tags, and the document has none that can be read.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "figures.alternate-text",
+          "title": "Alternate text of figures",
+          "status": "NOT_CHECKED",
+          "message": "This needs tags, and the document has none that can be read.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "tables.headers",
+          "title": "Header cells of tables",
+          "status": "NOT_CHECKED",
+          "message": "This needs tags, and the document has none that can be read.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "forms.names",
+          "title": "Names of form fields",
+          "status": "NOT_CHECKED",
+          "message": "There are no ordinary form fields.",
+          "evidenceTotal": 0,
+          "evidence": []
+        },
+        {
+          "check": "pages.tab-order",
+          "title": "Tab order of pages",
+          "status": "NOT_CHECKED",
+          "message": "There are no links, fields or other annotations.",
+          "evidenceTotal": 0,
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "humanReview": [
+    "Does the reading order make sense from beginning to end?",
+    "Is everything meaningful tagged, and is decoration marked as an artifact?",
+    "Do the tags match what they look like: headings, lists, tables, quotes?",
+    "Do the alternate texts tell what the figures mean here?",
+    "Do the title and the language match the content, also in passages of another language?",
+    "Is the contrast of texts and graphics high enough, and does nothing depend on colour alone?",
+    "Do links and form fields tell where they lead and what is asked?",
+    "Can the document be read and used with a keyboard and a screen reader?"
+  ]
+}

@@ -2,4 +2,6 @@
 *.bat text eol=crlf
 *.png binary
 *.jar binary
-*.apk binary
+*.pdf binary
+*.ico binary
+*.icns binary
