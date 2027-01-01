@@ -34,7 +34,7 @@ Documents are only read, on your own computer. Nothing is changed, sent or run.
 
 ## Install
 
-Version 0.1.0 is not released yet. After the release, download the package for your system from
+Download the package for your system from
 [Releases](https://github.com/JSP-IT/pdf-accessibility-preflight/releases), compare it with `SHA256SUMS` and unpack it.
 Java is included.
 

@@ -11,7 +11,7 @@ We aim to answer within 5 business days and will agree on a fix and disclosure t
 
 ## Supported versions
 
-The latest release gets fixes. 0.1.0 is not released yet.
+The latest release gets fixes.
 
 ## Of particular interest
 
